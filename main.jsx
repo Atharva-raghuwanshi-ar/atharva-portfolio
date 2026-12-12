@@ -1,0 +1,120 @@
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Database, Github, Linkedin, Mail, Menu, Network, Server, Terminal, X, Zap } from 'lucide-react';
+import './style.css';
+
+const PUBLIC_EMAIL = ''; // Add your preferred public contact email before publishing.
+
+const projects = [
+  {
+    id: 'walmart-cdc', number: '01', type: 'END-TO-END DATA ENGINEERING', title: 'Incremental Data Pipeline', subtitle: 'CDC-style ingestion · Idempotency · Upserts',
+    summary: 'A hands-on pipeline that incrementally ingests operational data into a Delta Lake bronze layer, using watermarks and merge logic to handle repeatable loads.',
+    stack: ['Databricks', 'PySpark', 'Delta Lake', 'Neon / PostgreSQL', 'Python'],
+    flow: ['PostgreSQL', 'Incremental extract', 'Bronze Delta', 'MERGE / UPSERT'],
+    details: [
+      ['The challenge', 'Load changing source records without reprocessing the entire dataset on every run, while avoiding duplicate records.'],
+      ['How it works', 'A cursor column (updated_timestamp) and primary key identify new or changed records. Watermarks track progress, and Delta Lake MERGE applies matched updates and new inserts.'],
+      ['What I validated', 'Re-ran the ingestion and compared table counts to validate idempotent behaviour. Explored per-table watermarks and incremental DataFrame handling.'],
+      ['What I learned', 'Incremental ingestion patterns, CDC concepts, merge semantics, watermark management, and the importance of reliable pipeline reruns.']
+    ], github: ''
+  },
+  {
+    id: 'dbt-medallion', number: '02', type: 'DATA TRANSFORMATION & MODELLING', title: 'Medallion Data Modelling', subtitle: 'Bronze → Silver · dbt · SQL transformations',
+    summary: 'A structured transformation layer built on top of Delta tables, separating technical preparation from business-facing models.',
+    stack: ['dbt', 'Databricks SQL', 'Jinja', 'Delta Lake', 'VS Code'],
+    flow: ['Bronze tables', 'Silver technical', 'Silver business', 'Data tests'],
+    details: [
+      ['The challenge', 'Turn raw ingested tables into clean, reusable datasets while keeping transformation logic maintainable.'],
+      ['How it works', 'Organised dbt models into technical and business-oriented layers. Used SQL models, Jinja templating, model selection, and full-refresh runs where required.'],
+      ['Quality checks', 'Configured schema-level tests such as not_null and unique to catch basic data quality issues.'],
+      ['What I learned', 'ELT workflows, modular SQL, dbt model dependencies, macros, testing, and the separation of technical and business transformations.']
+    ], github: ''
+  },
+  {
+    id: 'ops-monitoring', number: '03', type: 'PROFESSIONAL EXPERIENCE · TCS', title: 'Production Monitoring & Automation', subtitle: 'Operational monitoring · SLA tracking · Incident coordination',
+    summary: 'Professional experience supporting production monitoring across a large service landscape, coordinating incident response and keeping stakeholders informed.',
+    stack: ['ServiceNow', 'Jira', 'Dynatrace', 'Kibana', 'SQL', 'Python'],
+    flow: ['Monitoring alerts', 'Triage & logs', 'Dev coordination', 'Stakeholder updates'],
+    details: [
+      ['The environment', 'Supported daily monitoring across approximately 55–60 services, with a 15-minute SLA context for alert handling.'],
+      ['My contribution', 'Reviewed alerts, raised or tracked incidents through ServiceNow / Jira workflows, and coordinated with development teams for investigation and resolution.'],
+      ['Troubleshooting', 'Used Dynatrace alerts and Kibana logs to gather context, support investigations, and participate in bridge calls when needed.'],
+      ['The impact', 'Built practical experience in production operations, incident communication, SLA awareness, and cross-team coordination.']
+    ], github: ''
+  }
+];
+
+const skills = [
+  { group: 'LANGUAGES', items: ['Python', 'SQL', 'PySpark'] },
+  { group: 'DATA PLATFORM', items: ['Databricks', 'Apache Spark', 'Delta Lake', 'dbt'] },
+  { group: 'CLOUD & ORCHESTRATION', items: ['AWS', 'Apache Airflow', 'S3'] },
+  { group: 'TOOLS & CONCEPTS', items: ['Git / GitHub', 'PostgreSQL', 'ETL / ELT', 'CDC', 'Data Modelling'] }
+];
+
+function App() {
+  const [section, setSection] = useState('home');
+  const [activeProject, setActiveProject] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const nav = [{id:'home',label:'Overview',icon:Network},{id:'projects',label:'Projects',icon:Database},{id:'skills',label:'Tech stack',icon:Code2},{id:'experience',label:'Experience',icon:BriefcaseBusiness},{id:'contact',label:'Contact',icon:AtSign}];
+  const go = (id) => { setSection(id); setActiveProject(null); setMenuOpen(false); window.scrollTo({top:0,behavior:'smooth'}); };
+  const copyEmail = async () => { if (!PUBLIC_EMAIL) { window.alert('Add your public email in src/main.jsx before publishing this portfolio.'); return; } try { await navigator.clipboard.writeText(PUBLIC_EMAIL); setCopied(true); setTimeout(()=>setCopied(false),1800); } catch { window.location.href=`mailto:${PUBLIC_EMAIL}`; } };
+  const openProject = (p) => { setActiveProject(p); window.scrollTo({top:0,behavior:'smooth'}); };
+  return <div className="app-shell">
+    <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
+    <header className="topbar">
+      <button className="brand" onClick={()=>go('home')} aria-label="Go to overview"><span className="brand-mark">AR<span>.</span></span><span className="brand-name">ATHARVA RAGHUWANSHI</span></button>
+      <div className="top-status"><span className="status-dot"/> OPEN TO OPPORTUNITIES <span className="status-divider">/</span> INDIA</div>
+      <button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen?<X/>:<Menu/>}</button>
+    </header>
+    <div className="workspace">
+      <aside className={`sidebar ${menuOpen?'sidebar-open':''}`}>
+        <div className="side-label">WORKSPACE</div>
+        <nav>{nav.map(({id,label,icon:Icon},i)=><button key={id} className={`nav-item ${section===id&&!activeProject?'active':''}`} onClick={()=>go(id)}><Icon size={17}/><span>{label}</span>{id==='projects'&&<span className="nav-count">03</span>}{section===id&&!activeProject&&<span className="nav-active-dot"/>}</button>)}</nav>
+        <div className="side-bottom"><div className="side-label">CURRENT FOCUS</div><div className="focus-card"><span className="focus-icon"><Database size={16}/></span><div><strong>Data Engineering</strong><small>Building reliable pipelines</small></div></div><div className="side-footer">DESIGNED & BUILT WITH INTENT <span>© 2026</span></div></div>
+      </aside>
+      <main className="main-content">
+        <AnimatePresence mode="wait">
+          {activeProject ? <ProjectDetail key={activeProject.id} project={activeProject} onBack={()=>setActiveProject(null)}/> : <motion.div key={section} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.22}}>
+            {section==='home'&&<Home go={go} openProject={openProject}/>}
+            {section==='projects'&&<Projects openProject={openProject}/>}
+            {section==='skills'&&<Skills/>}
+            {section==='experience'&&<Experience/>}
+            {section==='contact'&&<Contact copyEmail={copyEmail} copied={copied}/>}
+          </motion.div>}
+        </AnimatePresence>
+        <footer className="mobile-footer">© 2026 ATHARVA RAGHUWANSHI <span>BUILT FOR THE NEXT OPPORTUNITY.</span></footer>
+      </main>
+    </div>
+  </div>;
+}
+
+function PageEyebrow({children}) { return <div className="eyebrow"><span className="eyebrow-line"/>{children}</div>; }
+function Home({go,openProject}) { return <div className="page home-page">
+  <PageEyebrow>PERSONAL PORTFOLIO <span className="eyebrow-muted">/ 001</span></PageEyebrow>
+  <section className="hero">
+    <div className="hero-copy"><div className="availability"><span className="status-dot"/> AVAILABLE FOR IMMEDIATE JOINING</div>
+      <h1>Building the<br/><span className="gradient-text">data layer</span><br/>behind decisions<span className="blue-period">.</span></h1>
+      <p className="hero-description">I'm <strong>Atharva Raghuwanshi</strong> — an aspiring Data Engineer focused on building dependable data pipelines, transforming raw data, and learning how modern data platforms work end to end.</p>
+      <div className="hero-actions"><button className="primary-btn" onClick={()=>go('projects')}>Explore my work <ArrowUpRight size={16}/></button><button className="text-btn" onClick={()=>go('contact')}>Let's connect <ArrowRight size={15}/></button></div>
+      <div className="hero-meta"><span><i>BASED IN</i> INDIA</span><span><i>FOCUS</i> DATA ENGINEERING</span><span><i>STATUS</i> OPEN TO WORK</span></div>
+    </div>
+    <div className="hero-visual"><DataOrb/><div className="visual-caption"><span>FIG 01. / DATA IN MOTION</span><span>PIPELINE_STATE: ACTIVE</span></div></div>
+  </section>
+  <section className="snapshot-section"><div className="section-heading"><div><PageEyebrow>AT A GLANCE</PageEyebrow><h2>My engineering snapshot</h2></div><span className="section-index">01 — 04</span></div>
+    <div className="snapshot-grid"><div className="snapshot-card"><span className="snapshot-icon"><Database size={18}/></span><strong>Data pipelines</strong><p>Incremental ingestion, transformations and repeatable loads.</p><span className="card-arrow"><ArrowUpRight size={15}/></span></div><div className="snapshot-card"><span className="snapshot-icon"><Server size={18}/></span><strong>Modern data stack</strong><p>Databricks, PySpark, Delta Lake, dbt and AWS fundamentals.</p><span className="card-arrow"><ArrowUpRight size={15}/></span></div><div className="snapshot-card"><span className="snapshot-icon"><Zap size={18}/></span><strong>Production mindset</strong><p>Monitoring, incident coordination and SLA-aware operations.</p><span className="card-arrow"><ArrowUpRight size={15}/></span></div></div>
+  </section>
+  <section className="featured-section"><div className="section-heading"><div><PageEyebrow>SELECTED WORK</PageEyebrow><h2>Things I've built & explored</h2></div><button className="inline-link" onClick={()=>go('projects')}>All projects <ArrowUpRight size={15}/></button></div>
+    <div className="featured-list">{projects.slice(0,2).map(p=><button className="featured-row" key={p.id} onClick={()=>openProject(p)}><span className="project-number">{p.number}</span><span className="featured-info"><small>{p.type}</small><strong>{p.title}</strong><em>{p.subtitle}</em></span><span className="featured-arrow"><ArrowUpRight size={19}/></span></button>)}</div>
+  </section>
+  <div className="bottom-cta"><div><span className="cta-kicker">HAVE A DATA CHALLENGE?</span><h2>Let's build something<br/>that moves data forward.</h2></div><button className="round-cta" onClick={()=>go('contact')}><ArrowUpRight size={23}/></button></div>
+</div> }
+function DataOrb(){return <div className="orb-scene"><div className="orb-grid"/><div className="orb-ring ring-a"/><div className="orb-ring ring-b"/><div className="orb-ring ring-c"/><div className="orb-core"><Database size={42} strokeWidth={1.1}/><span>DATA</span></div><div className="orb-node node-a"><span/><b>INGEST</b></div><div className="orb-node node-b"><span/><b>TRANSFORM</b></div><div className="orb-node node-c"><span/><b>DELIVER</b></div><div className="orb-code code-a">{`{ source: 'raw' }`}</div><div className="orb-code code-b">{`SELECT * FROM data`}</div></div>}
+function Projects({openProject}) { return <div className="page"><PageEyebrow>PROJECT ARCHIVE <span className="eyebrow-muted">/ 002</span></PageEyebrow><div className="page-intro"><h1>Work in<br/><span className="gradient-text">progress & practice.</span></h1><p>A mix of hands-on data engineering builds and professional experience. Select a project to explore the thinking, architecture and implementation.</p></div><div className="project-list">{projects.map(p=><button className="project-card" key={p.id} onClick={()=>openProject(p)}><div className="project-card-top"><span>{p.number} / {p.type}</span><span className="project-open"><ArrowUpRight size={18}/></span></div><h2>{p.title}</h2><p>{p.summary}</p><div className="tag-row">{p.stack.map(t=><span className="tag" key={t}>{t}</span>)}</div><div className="project-card-bottom"><span>OPEN PROJECT</span><ChevronRight size={15}/></div></button>)}</div><div className="note-strip"><Zap size={16}/><span>More builds will be added as I continue expanding this portfolio.</span></div></div> }
+function ProjectDetail({project:p,onBack}) { return <motion.div className="page detail-page" initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-12}}><button className="back-link" onClick={onBack}><ArrowLeft size={15}/> BACK TO PROJECTS</button><PageEyebrow>{p.type} <span className="eyebrow-muted">/ {p.number}</span></PageEyebrow><div className="detail-head"><h1>{p.title}</h1><p>{p.summary}</p><div className="tag-row">{p.stack.map(t=><span className="tag" key={t}>{t}</span>)}</div></div><section className="architecture"><div className="architecture-head"><div><span className="mini-label">SYSTEM OVERVIEW</span><h3>Data flow</h3></div><span className="architecture-live"><i/> CONCEPTUAL FLOW</span></div><div className="flow-track">{p.flow.map((f,i)=><React.Fragment key={f}><div className="flow-node"><span className="flow-node-index">0{i+1}</span><strong>{f}</strong></div>{i<p.flow.length-1&&<div className="flow-arrow"><ArrowRight size={16}/></div>}</React.Fragment>)}</div><p className="diagram-note">Simplified representation of the workflow; implementation details are described below.</p></section><div className="detail-content"><div className="detail-section-title"><span className="mini-label">BUILD NOTES</span><h3>Inside the project</h3></div><div className="detail-points">{p.details.map(([title,body],i)=><div className="detail-point" key={title}><span className="detail-point-num">0{i+1}</span><div><h4>{title}</h4><p>{body}</p></div></div>)}</div></div><div className="detail-bottom"><span>END OF CASE STUDY</span><button className="inline-link" onClick={onBack}>Explore other work <ArrowRight size={15}/></button></div></motion.div> }
+function Skills(){return <div className="page"><PageEyebrow>TECHNICAL TOOLKIT <span className="eyebrow-muted">/ 003</span></PageEyebrow><div className="page-intro"><h1>The tools behind<br/><span className="gradient-text">the work.</span></h1><p>Technologies and concepts I've worked with through projects, structured learning and hands-on practice.</p></div><div className="skill-groups">{skills.map((g,i)=><div className="skill-group" key={g.group}><div className="skill-group-head"><span>0{i+1}</span><strong>{g.group}</strong></div><div className="skill-chips">{g.items.map(item=><div className="skill-chip" key={item}><span className="chip-dot"/>{item}<ArrowUpRight size={13}/></div>)}</div></div>)}</div><div className="learning-card"><div className="learning-icon"><Terminal size={20}/></div><div><span className="mini-label">CURRENT APPROACH</span><h3>Learn it. Build it. Break it. Understand it.</h3><p>I focus on practical implementation — not just collecting tools. Each new concept should connect to a working pipeline or a real engineering problem.</p></div></div></div>}
+function Experience(){return <div className="page"><PageEyebrow>THE JOURNEY <span className="eyebrow-muted">/ 004</span></PageEyebrow><div className="page-intro"><h1>Experience meets<br/><span className="gradient-text">curiosity.</span></h1><p>My foundation comes from production operations, with a growing focus on data engineering and modern data platforms.</p></div><div className="timeline"><div className="timeline-item"><div className="timeline-marker"><BriefcaseBusiness size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>PROFESSIONAL EXPERIENCE</span><span>PROFESSIONAL EXPERIENCE</span></div><h2>Production Monitoring &amp; Data Automation</h2><h3>Tata Consultancy Services (TCS)</h3><p>Worked in a production monitoring environment supporting 55–60 services, alert triage, SLA-aware incident handling and coordination with development teams.</p><ul><li>Monitored alerts and tracked incidents using ServiceNow and Jira workflows.</li><li>Used Dynatrace and Kibana to investigate alerts and retrieve relevant logs.</li><li>Coordinated with developers and stakeholders during incident resolution and bridge calls.</li></ul><div className="tag-row"><span className="tag">Production Support</span><span className="tag">Monitoring</span><span className="tag">Incident Management</span></div></div></div><div className="timeline-item"><div className="timeline-marker"><Database size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>CAREER DEVELOPMENT</span><span>ONGOING</span></div><h2>Data Engineering</h2><h3>Independent projects & structured learning</h3><p>Building practical capability across Python, SQL, Spark, Databricks, Delta Lake, dbt and AWS through guided projects and hands-on experimentation.</p><ul><li>Built incremental ingestion patterns with watermarks and Delta MERGE operations.</li><li>Created layered transformations using dbt and Databricks.</li><li>Completed AWS Data Engineering certification.</li></ul><div className="tag-row"><span className="tag">AWS</span><span className="tag">Databricks</span><span className="tag">PySpark</span><span className="tag">dbt</span></div></div></div></div><div className="credential-card"><Award size={20}/><div><span className="mini-label">CERTIFICATION</span><h3>AWS Data Engineering</h3><p>Certification completed · Add the exact credential title and verification link before publishing.</p></div><span className="credential-check"><Check size={16}/></span></div></div>}
+function Contact({copyEmail,copied}){return <div className="page contact-page"><PageEyebrow>LET'S CONNECT <span className="eyebrow-muted">/ 005</span></PageEyebrow><div className="contact-main"><div className="contact-orbit"><AtSign size={48} strokeWidth={1}/><span className="orbit-dot"/></div><h1>Have something<br/><span className="gradient-text">in mind?</span></h1><p>I'm open to Data Engineering opportunities and conversations with people building interesting things with data.</p><button className="email-button" onClick={copyEmail}><Mail size={17}/><span>{copied?'EMAIL COPIED':'COPY EMAIL ADDRESS'}</span>{copied?<Check size={16}/>:<ArrowUpRight size={16}/>}</button><div className="contact-links"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn <ArrowUpRight size={13}/></a><a href="https://github.com/" target="_blank" rel="noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={13}/></a></div><span className="contact-footnote">Replace the social links and email with your public profile URLs before publishing.</span></div></div>}
+
+createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
