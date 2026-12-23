@@ -154,15 +154,28 @@ function Contact({copyEmail,copied}) {
           with people building interesting things with data.
         </p>
 
-        <div className="email-button">
-          <Mail size={18}/>
-          <a href={`mailto:${PUBLIC_EMAIL}`}>
-            {PUBLIC_EMAIL}
-          </a>
-          <button onClick={copyEmail} aria-label="Copy email address">
-            {copied ? <Check size={17}/> : <Copy size={17}/>}
-          </button>
-        </div>
+        
+<div className="email-button">
+  <Mail size={18} className="email-icon" />
+
+  <a
+    className="email-address"
+    href={`mailto:${PUBLIC_EMAIL}`}
+  >
+    {PUBLIC_EMAIL}
+  </a>
+
+  <button
+    className="email-copy-btn"
+    onClick={copyEmail}
+    aria-label="Copy email address"
+    title="Copy email address"
+  >
+    {copied ? <Check size={17}/> : <Copy size={17}/>}
+    <span>{copied ? 'COPIED' : 'COPY'}</span>
+  </button>
+</div>
+
 
         <div className="contact-links">
           <a href="https://www.linkedin.com/in/atharva-raghuwanshi-de"
