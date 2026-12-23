@@ -19,33 +19,88 @@ const projects = [
       ['Bronze & reliability', 'Landed source data as Delta tables in the Walmart catalog and bronze schema. Used Delta MERGE with matched updates and unmatched inserts to support UPSERT behaviour, and re-ran loads to check idempotency.'],
       ['Silver modelling with dbt', 'Organised dbt models into silver technical and silver business layers. Practised SQL transformations, Jinja, model selection, full refreshes, and schema tests such as not_null and unique.'],
       ['What I learned', 'Incremental loading, CDC-style patterns, watermark management, Delta Lake, PySpark, idempotency, ELT, dbt modelling and data quality testing. This was a guided hands-on project, not production client work.']
-    ], github: ''
+    ], github: 'https://github.com/Atharva-raghuwanshi-ar/Data-Forge'
   },
-  {
-    id: 'dbt-medallion', number: '02', type: 'DATA TRANSFORMATION & MODELLING', title: 'Medallion Data Modelling', subtitle: 'Bronze → Silver · dbt · SQL transformations',
-    summary: 'A structured transformation layer built on top of Delta tables, separating technical preparation from business-facing models.',
-    stack: ['dbt', 'Databricks SQL', 'Jinja', 'Delta Lake', 'VS Code'],
-    flow: ['Bronze tables', 'Silver technical', 'Silver business', 'Data tests'],
-    details: [
-      ['The challenge', 'Turn raw ingested tables into clean, reusable datasets while keeping transformation logic maintainable.'],
-      ['How it works', 'Organised dbt models into technical and business-oriented layers. Used SQL models, Jinja templating, model selection, and full-refresh runs where required.'],
-      ['Quality checks', 'Configured schema-level tests such as not_null and unique to catch basic data quality issues.'],
-      ['What I learned', 'ELT workflows, modular SQL, dbt model dependencies, macros, testing, and the separation of technical and business transformations.']
-    ], github: ''
-  },
-  {
-    id: 'ops-monitoring', number: '03', type: 'PROFESSIONAL EXPERIENCE · TCS', title: 'Production Monitoring & Automation', subtitle: 'Operational monitoring · SLA tracking · Incident coordination',
-    summary: 'Professional experience supporting production monitoring across a large service landscape, coordinating incident response and keeping stakeholders informed.',
-    stack: ['ServiceNow', 'Jira', 'Dynatrace', 'Kibana', 'SQL', 'Python'],
-    flow: ['Monitoring alerts', 'Triage & logs', 'Dev coordination', 'Stakeholder updates'],
-    details: [
-      ['The environment', 'Supported daily monitoring across approximately 55–60 services, with a 15-minute SLA context for alert handling.'],
-      ['My contribution', 'Reviewed alerts, raised or tracked incidents through ServiceNow / Jira workflows, and coordinated with development teams for investigation and resolution.'],
-      ['Troubleshooting', 'Used Dynatrace alerts and Kibana logs to gather context, support investigations, and participate in bridge calls when needed.'],
-      ['The impact', 'Built practical experience in production operations, incident communication, SLA awareness, and cross-team coordination.']
-    ], github: ''
-  }
-];
+ 
+  
+
+{
+  id: 'tcs-data-engineering',
+  number: '02',
+  type: 'PROFESSIONAL EXPERIENCE · TCS',
+  title: 'Data Engineer | Production Analytics & Data Operations',
+  subtitle: 'Data pipelines · Production analytics · Automation',
+  summary: 'Worked on data engineering and production analytics initiatives, building data pipelines, automating data processing, and developing operational insights through SQL and reporting.',
+
+  stack: [
+    'Python',
+    'PySpark',
+    'AWS S3',
+    'Databricks',
+    'Delta Lake',
+    'Apache Airflow',
+    'SQL',
+    'Tableau'
+  ],
+
+  flow: [
+    'AWS S3 / JDBC Sources',
+    'PySpark Processing',
+    'Delta Lake',
+    'SQL / Tableau Analytics'
+  ],
+
+  details: [
+    [
+      'Multi-source ingestion',
+      'Built PySpark ingestion pipelines consolidating CSV, JSON and Excel files from AWS S3, alongside relational database records via JDBC, into Delta tables, saving 5 hours weekly.'
+    ],
+    [
+      'Medallion architecture',
+      'Designed Bronze, Silver and Gold architecture on Databricks with Delta Lake, standardizing 50K+ records per month through schema enforcement and unionByName harmonization.'
+    ],
+    [
+      'Incremental processing',
+      'Implemented timestamp-based watermarks, Delta MERGE operations, window-function deduplication and idempotent reruns, reducing pipeline runtime by approximately 72%.'
+    ],
+    [
+      'Data quality',
+      'Added null, duplicate and schema validation checks with quarantine handling for invalid records, improving downstream data reliability.'
+    ],
+    [
+      'Orchestration & analytics',
+      'Orchestrated Airflow DAGs with retries, dependencies and alerts, achieving 98% success across 120+ runs. Developed SQL queries using CTEs and window functions to power Tableau SLA and downtime dashboards for three teams.'
+    ]
+  ],
+
+  github: ''
+}
+
+
+{
+  id: 'ai-personal-project',
+  number: '03',
+  type: 'PERSONAL PROJECT · IN DEVELOPMENT',
+  title: 'AI-Powered Data Engineering',
+  subtitle: 'Data Engineering · Artificial Intelligence · Coming Soon',
+  summary: 'An upcoming personal project exploring the integration of AI with modern data engineering workflows. Architecture, implementation and technical details will be added as development progresses.',
+  stack: ['Python', 'SQL', 'Data Engineering', 'AI / LLMs'],
+  flow: ['Coming Soon'],
+  details: [
+    [
+      'Project status',
+      'Currently in the planning and exploration phase.'
+    ],
+    [
+      'Project direction',
+      'Exploring practical applications of AI within data engineering workflows.'
+    ]
+  ],
+  github: '',
+  comingSoon: true
+}
+
+
 
 // Add future credentials here. Duplicate an object and update its fields.
 const certifications = [
@@ -131,8 +186,188 @@ function Home({go,openProject}) { return <div className="page home-page">
   <div className="bottom-cta"><div><span className="cta-kicker">HAVE A DATA CHALLENGE?</span><h2>Let's build something<br/>that moves data forward.</h2></div><button className="round-cta" onClick={()=>go('contact')}><ArrowUpRight size={23}/></button></div>
 </div> }
 function DataOrb(){return <div className="orb-scene"><div className="orb-grid"/><div className="orb-ring ring-a"/><div className="orb-ring ring-b"/><div className="orb-ring ring-c"/><div className="orb-core"><Database size={42} strokeWidth={1.1}/><span>DATA</span></div><div className="orb-node node-a"><span/><b>INGEST</b></div><div className="orb-node node-b"><span/><b>TRANSFORM</b></div><div className="orb-node node-c"><span/><b>DELIVER</b></div><div className="orb-code code-a">{`{ source: 'raw' }`}</div><div className="orb-code code-b">{`SELECT * FROM data`}</div></div>}
-function Projects({openProject}) { return <div className="page"><PageEyebrow>PROJECT ARCHIVE <span className="eyebrow-muted">/ 002</span></PageEyebrow><div className="page-intro"><h1>Work in<br/><span className="gradient-text">progress & practice.</span></h1><p>A mix of hands-on data engineering builds and professional experience. Select a project to explore the thinking, architecture and implementation.</p></div><div className="project-list">{projects.map(p=><button className="project-card" key={p.id} onClick={()=>openProject(p)}><div className="project-card-top"><span>{p.number} / {p.type}</span><span className="project-open"><ArrowUpRight size={18}/></span></div><h2>{p.title}</h2><p>{p.summary}</p><div className="tag-row">{p.stack.map(t=><span className="tag" key={t}>{t}</span>)}</div><div className="project-card-bottom"><span>OPEN PROJECT</span><ChevronRight size={15}/></div></button>)}</div><div className="note-strip"><Zap size={16}/><span>More builds will be added as I continue expanding this portfolio.</span></div></div> }
-function ProjectDetail({project:p,onBack}) { return <motion.div className="page detail-page" initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-12}}><button className="back-link" onClick={onBack}><ArrowLeft size={15}/> BACK TO PROJECTS</button><PageEyebrow>{p.type} <span className="eyebrow-muted">/ {p.number}</span></PageEyebrow><div className="detail-head"><h1>{p.title}</h1><p>{p.summary}</p><div className="tag-row">{p.stack.map(t=><span className="tag" key={t}>{t}</span>)}</div></div><section className="architecture"><div className="architecture-head"><div><span className="mini-label">SYSTEM OVERVIEW</span><h3>Data flow</h3></div><span className="architecture-live"><i/> CONCEPTUAL FLOW</span></div><div className="flow-track">{p.flow.map((f,i)=><React.Fragment key={f}><div className="flow-node"><span className="flow-node-index">0{i+1}</span><strong>{f}</strong></div>{i<p.flow.length-1&&<div className="flow-arrow"><ArrowRight size={16}/></div>}</React.Fragment>)}</div><p className="diagram-note">Simplified representation of the workflow; implementation details are described below.</p></section><div className="detail-content"><div className="detail-section-title"><span className="mini-label">BUILD NOTES</span><h3>Inside the project</h3></div><div className="detail-points">{p.details.map(([title,body],i)=><div className="detail-point" key={title}><span className="detail-point-num">0{i+1}</span><div><h4>{title}</h4><p>{body}</p></div></div>)}</div></div><div className="detail-bottom"><span>END OF CASE STUDY</span><button className="inline-link" onClick={onBack}>Explore other work <ArrowRight size={15}/></button></div></motion.div> }
+
+function Projects({openProject}) {
+  return (
+    <div className="page">
+      <PageEyebrow>
+        PROJECT ARCHIVE <span className="eyebrow-muted">/ 002</span>
+      </PageEyebrow>
+
+      <div className="page-intro">
+        <h1>
+          Work in<br/>
+          <span className="gradient-text">progress & practice.</span>
+        </h1>
+        <p>
+          A mix of hands-on data engineering builds and professional
+          experience. Select a project to explore the thinking,
+          architecture and implementation.
+        </p>
+      </div>
+
+      <div className="project-list">
+        {projects.map(p => (
+          p.comingSoon ? (
+            <div className="project-card coming-soon-card" key={p.id}>
+              <div className="project-card-top">
+                <span>{p.number} / {p.type}</span>
+                <span className="project-open">COMING SOON</span>
+              </div>
+
+              <h2>{p.title}</h2>
+              <p>{p.summary}</p>
+
+              <div className="tag-row">
+                {p.stack.map(t => (
+                  <span className="tag" key={t}>{t}</span>
+                ))}
+              </div>
+
+              <div className="project-card-bottom">
+                <span>UNDER DEVELOPMENT</span>
+                <Zap size={15}/>
+              </div>
+            </div>
+          ) : (
+            <button
+              className="project-card"
+              key={p.id}
+              onClick={() => openProject(p)}
+            >
+              <div className="project-card-top">
+                <span>{p.number} / {p.type}</span>
+                <span className="project-open">
+                  <ArrowUpRight size={18}/>
+                </span>
+              </div>
+
+              <h2>{p.title}</h2>
+              <p>{p.summary}</p>
+
+              <div className="tag-row">
+                {p.stack.map(t => (
+                  <span className="tag" key={t}>{t}</span>
+                ))}
+              </div>
+
+              <div className="project-card-bottom">
+                <span>OPEN PROJECT</span>
+                <ChevronRight size={15}/>
+              </div>
+            </button>
+          )
+        ))}
+      </div>
+
+      <div className="note-strip">
+        <Zap size={16}/>
+        <span>More builds will be added as I continue expanding this portfolio.</span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectDetail({project:p,onBack}) {
+  return (
+    <motion.div
+      className="page detail-page"
+      initial={{opacity:0,x:16}}
+      animate={{opacity:1,x:0}}
+      exit={{opacity:0,x:-12}}
+    >
+      <button className="back-link" onClick={onBack}>
+        <ArrowLeft size={15}/> BACK TO PROJECTS
+      </button>
+
+      <PageEyebrow>
+        {p.type} <span className="eyebrow-muted">/ {p.number}</span>
+      </PageEyebrow>
+
+      <div className="detail-head">
+        <h1>{p.title}</h1>
+        <p>{p.summary}</p>
+
+        <div className="tag-row">
+          {p.stack.map(t => (
+            <span className="tag" key={t}>{t}</span>
+          ))}
+        </div>
+
+        {p.github && (
+          <a
+            className="inline-link"
+            href={p.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github size={16}/>
+            View source on GitHub
+            <ArrowUpRight size={14}/>
+          </a>
+        )}
+      </div>
+
+      <section className="architecture">
+        <div className="architecture-head">
+          <div>
+            <span className="mini-label">SYSTEM OVERVIEW</span>
+            <h3>Data flow</h3>
+          </div>
+          <span className="architecture-live">
+            <i/> CONCEPTUAL FLOW
+          </span>
+        </div>
+
+        <div className="flow-track">
+          {p.flow.map((f,i) => (
+            <React.Fragment key={f}>
+              <div className="flow-node">
+                <span className="flow-node-index">0{i+1}</span>
+                <strong>{f}</strong>
+              </div>
+              {i < p.flow.length-1 && (
+                <div className="flow-arrow">
+                  <ArrowRight size={16}/>
+                </div>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+
+        <p className="diagram-note">
+          Simplified representation of the workflow; implementation details are described below.
+        </p>
+      </section>
+
+      <div className="detail-content">
+        <div className="detail-section-title">
+          <span className="mini-label">BUILD NOTES</span>
+          <h3>Inside the project</h3>
+        </div>
+
+        <div className="detail-points">
+          {p.details.map(([title,body],i) => (
+            <div className="detail-point" key={title}>
+              <span className="detail-point-num">0{i+1}</span>
+              <div>
+                <h4>{title}</h4>
+                <p>{body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="detail-bottom">
+        <span>END OF CASE STUDY</span>
+        <button className="inline-link" onClick={onBack}>
+          Explore other work <ArrowRight size={15}/>
+        </button>
+      </div>
+    </motion.div>
+  );
+}
 function Skills(){return <div className="page"><PageEyebrow>TECHNICAL TOOLKIT <span className="eyebrow-muted">/ 003</span></PageEyebrow><div className="page-intro"><h1>The tools behind<br/><span className="gradient-text">the work.</span></h1><p>Technologies and concepts I've worked with through projects, structured learning and hands-on practice.</p></div><div className="skill-groups">{skills.map((g,i)=><div className="skill-group" key={g.group}><div className="skill-group-head"><span>0{i+1}</span><strong>{g.group}</strong></div><div className="skill-chips">{g.items.map(item=><div className="skill-chip" key={item}><span className="chip-dot"/>{item}<ArrowUpRight size={13}/></div>)}</div></div>)}</div><div className="learning-card"><div className="learning-icon"><Terminal size={20}/></div><div><span className="mini-label">CURRENT APPROACH</span><h3>Learn it. Build it. Break it. Understand it.</h3><p>I focus on practical implementation — not just collecting tools. Each new concept should connect to a working pipeline or a real engineering problem.</p></div></div></div>}
 function Experience(){return <div className="page"><PageEyebrow>THE JOURNEY <span className="eyebrow-muted">/ 004</span></PageEyebrow><div className="page-intro"><h1>Experience meets<br/><span className="gradient-text">curiosity.</span></h1><p>My foundation comes from production operations, with a growing focus on data engineering and modern data platforms.</p></div><div className="timeline"><div className="timeline-item"><div className="timeline-marker"><BriefcaseBusiness size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>PROFESSIONAL EXPERIENCE</span><span>PROFESSIONAL EXPERIENCE</span></div><h2>Production Monitoring &amp; Data Automation</h2><h3>Tata Consultancy Services (TCS)</h3><p>Worked in a production monitoring environment supporting 55–60 services, alert triage, SLA-aware incident handling and coordination with development teams.</p><ul><li>Monitored alerts and tracked incidents using ServiceNow and Jira workflows.</li><li>Used Dynatrace and Kibana to investigate alerts and retrieve relevant logs.</li><li>Coordinated with developers and stakeholders during incident resolution and bridge calls.</li></ul><div className="tag-row"><span className="tag">Production Support</span><span className="tag">Monitoring</span><span className="tag">Incident Management</span></div></div></div><div className="timeline-item"><div className="timeline-marker"><Database size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>CAREER DEVELOPMENT</span><span>ONGOING</span></div><h2>Data Engineering</h2><h3>Independent projects & structured learning</h3><p>Building practical capability across Python, SQL, Spark, Databricks, Delta Lake, dbt and AWS through guided projects and hands-on experimentation.</p><ul><li>Built incremental ingestion patterns with watermarks and Delta MERGE operations.</li><li>Created layered transformations using dbt and Databricks.</li><li>Completed AWS Data Engineering certification.</li></ul><div className="tag-row"><span className="tag">AWS</span><span className="tag">Databricks</span><span className="tag">PySpark</span><span className="tag">dbt</span></div></div></div></div></div>}
 
