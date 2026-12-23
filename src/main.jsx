@@ -370,7 +370,107 @@ function ProjectDetail({project:p,onBack}) {
   );
 }
 function Skills(){return <div className="page"><PageEyebrow>TECHNICAL TOOLKIT <span className="eyebrow-muted">/ 003</span></PageEyebrow><div className="page-intro"><h1>The tools behind<br/><span className="gradient-text">the work.</span></h1><p>Technologies and concepts I've worked with through projects, structured learning and hands-on practice.</p></div><div className="skill-groups">{skills.map((g,i)=><div className="skill-group" key={g.group}><div className="skill-group-head"><span>0{i+1}</span><strong>{g.group}</strong></div><div className="skill-chips">{g.items.map(item=><div className="skill-chip" key={item}><span className="chip-dot"/>{item}<ArrowUpRight size={13}/></div>)}</div></div>)}</div><div className="learning-card"><div className="learning-icon"><Terminal size={20}/></div><div><span className="mini-label">CURRENT APPROACH</span><h3>Learn it. Build it. Break it. Understand it.</h3><p>I focus on practical implementation — not just collecting tools. Each new concept should connect to a working pipeline or a real engineering problem.</p></div></div></div>}
-function Experience(){return <div className="page"><PageEyebrow>THE JOURNEY <span className="eyebrow-muted">/ 004</span></PageEyebrow><div className="page-intro"><h1>Experience meets<br/><span className="gradient-text">curiosity.</span></h1><p>My foundation comes from production operations, with a growing focus on data engineering and modern data platforms.</p></div><div className="timeline"><div className="timeline-item"><div className="timeline-marker"><BriefcaseBusiness size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>PROFESSIONAL EXPERIENCE</span><span>PROFESSIONAL EXPERIENCE</span></div><h2>Production Monitoring &amp; Data Automation</h2><h3>Tata Consultancy Services (TCS)</h3><p>Worked in a production monitoring environment supporting 55–60 services, alert triage, SLA-aware incident handling and coordination with development teams.</p><ul><li>Monitored alerts and tracked incidents using ServiceNow and Jira workflows.</li><li>Used Dynatrace and Kibana to investigate alerts and retrieve relevant logs.</li><li>Coordinated with developers and stakeholders during incident resolution and bridge calls.</li></ul><div className="tag-row"><span className="tag">Production Support</span><span className="tag">Monitoring</span><span className="tag">Incident Management</span></div></div></div><div className="timeline-item"><div className="timeline-marker"><Database size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>CAREER DEVELOPMENT</span><span>ONGOING</span></div><h2>Data Engineering</h2><h3>Independent projects & structured learning</h3><p>Building practical capability across Python, SQL, Spark, Databricks, Delta Lake, dbt and AWS through guided projects and hands-on experimentation.</p><ul><li>Built incremental ingestion patterns with watermarks and Delta MERGE operations.</li><li>Created layered transformations using dbt and Databricks.</li><li>Completed AWS Data Engineering certification.</li></ul><div className="tag-row"><span className="tag">AWS</span><span className="tag">Databricks</span><span className="tag">PySpark</span><span className="tag">dbt</span></div></div></div></div></div>}
+
+function Experience() {
+  return (
+    <div className="page">
+      <PageEyebrow>
+        THE JOURNEY <span className="eyebrow-muted">/ 004</span>
+      </PageEyebrow>
+
+      <div className="page-intro">
+        <h1>
+          Experience meets<br />
+          <span className="gradient-text">engineering.</span>
+        </h1>
+        <p>
+          Experience in production analytics and data operations,
+          with hands-on work across data pipelines, lakehouse
+          architecture and modern data engineering platforms.
+        </p>
+      </div>
+
+      <div className="timeline">
+        <div className="timeline-item">
+          <div className="timeline-marker">
+            <BriefcaseBusiness size={16} />
+          </div>
+
+          <div className="timeline-content">
+            <div className="timeline-meta">
+              <span>PROFESSIONAL EXPERIENCE</span>
+              <span>AUG 2024 — DEC 2026</span>
+            </div>
+
+            <h2>Data Engineer | Production Analytics &amp; Data Operations</h2>
+            <h3>Tata Consultancy Services (TCS)</h3>
+
+            <p>
+              Worked across data ingestion, lakehouse architecture,
+              incremental processing and orchestration, developing
+              workflows for reliable data processing and analytics.
+            </p>
+
+            <ul>
+              <li>
+                Built PySpark ingestion pipelines consolidating CSV,
+                JSON and Excel files from AWS S3 alongside JDBC
+                database records into Delta tables, saving
+                <strong> 5 hours weekly.</strong>
+              </li>
+
+              <li>
+                Designed Bronze, Silver and Gold architecture on
+                Databricks with Delta Lake, standardizing
+                <strong> 50K+ records per month</strong> through
+                schema enforcement and unionByName.
+              </li>
+
+              <li>
+                Implemented timestamp-based incremental loading,
+                Delta MERGE, window-function deduplication and
+                idempotent reruns, reducing runtime by
+                <strong> ~72%.</strong>
+              </li>
+
+              <li>
+                Added null, duplicate and schema validation checks
+                with quarantine handling for invalid records.
+              </li>
+
+              <li>
+                Orchestrated Airflow DAGs with retries, dependencies
+                and alerts, achieving <strong>98% success across
+                120+ runs.</strong>
+              </li>
+
+              <li>
+                Developed SQL queries using CTEs and window functions
+                to power Tableau SLA and downtime dashboards for
+                <strong> 3 teams.</strong>
+              </li>
+            </ul>
+
+            <div className="tag-row">
+              {[
+                'Python',
+                'PySpark',
+                'SQL',
+                'AWS S3',
+                'Databricks',
+                'Delta Lake',
+                'Airflow',
+                'Tableau'
+              ].map(skill => (
+                <span className="tag" key={skill}>{skill}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Certifications() {
   return (
