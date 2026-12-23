@@ -98,3 +98,69 @@
   font-size: 8px;
   letter-spacing: .1em;
 }
+
+
+/* Resume section */
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.resume-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  transition: all .2s ease;
+}
+
+.resume-actions a:first-child {
+  background: #2878e8;
+  color: #fff;
+}
+
+.resume-actions a:last-child {
+  border: 1px solid rgba(130, 160, 200, .25);
+  color: #dce8f7;
+  background: rgba(255,255,255,.03);
+}
+
+.resume-actions a:hover {
+  transform: translateY(-2px);
+}
+
+.resume-preview {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(130, 160, 200, .2);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.resume-preview iframe {
+  display: block;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .resume-actions {
+    flex-direction: column;
+  }
+
+  .resume-actions a {
+    width: 100%;
+  }
+
+  .resume-preview iframe {
+    height: 600px;
+  }
+}
