@@ -200,16 +200,6 @@ function Certifications() {
           </a>
         ))}
       </div>
-
-      <div className="cert-manage-note">
-        <Award size={17} />
-        <span>
-          <strong>Adding a certificate:</strong> add another entry
-          to the <code>certifications</code> list in
-          <code>src/main.jsx</code>, then commit the change to GitHub.
-          Vercel will publish it automatically.
-        </span>
-      </div>
     </div>
   );
 }
