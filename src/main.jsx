@@ -114,7 +114,9 @@ function Home({go,openProject}) { return <div className="page home-page">
   <section className="hero">
     <div className="hero-copy"><div className="availability"><span className="status-dot"/> AVAILABLE FOR IMMEDIATE JOINING</div>
       <h1>Building the<br/><span className="gradient-text">data layer</span><br/>behind decisions<span className="blue-period">.</span></h1>
-      <p className="hero-description">I'm <strong>Atharva Raghuwanshi</strong> — an aspiring Data Engineer focused on building dependable data pipelines, transforming raw data, and learning how modern data platforms work end to end.</p>
+      <p className="hero-description">I'm <strong>Atharva Raghuwanshi</strong> — a Data Engineer focused on
+  building dependable data pipelines, transforming raw data, and working
+  with modern data platforms end to end.</p>
       <div className="hero-actions"><button className="primary-btn" onClick={()=>go('projects')}>Explore my work <ArrowUpRight size={16}/></button><button className="text-btn" onClick={()=>go('contact')}>Let's connect <ArrowRight size={15}/></button></div>
       <div className="hero-meta"><span><i>BASED IN</i> INDIA</span><span><i>FOCUS</i> DATA ENGINEERING</span><span><i>STATUS</i> OPEN TO WORK</span></div>
     </div>
