@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Database, Github, Linkedin, Mail, Menu, Network, Server, Terminal, X, Zap } from 'lucide-react';
 import './style.css';
 
-const PUBLIC_EMAIL = ''; // Add your preferred public contact email before publishing.
+const PUBLIC_EMAIL = 'raghuwanshiatharva@gmail.com'; // Add your preferred public contact email before publishing.
 
 const projects = [
   {
@@ -133,6 +133,44 @@ function Skills(){return <div className="page"><PageEyebrow>TECHNICAL TOOLKIT <s
 function Experience(){return <div className="page"><PageEyebrow>THE JOURNEY <span className="eyebrow-muted">/ 004</span></PageEyebrow><div className="page-intro"><h1>Experience meets<br/><span className="gradient-text">curiosity.</span></h1><p>My foundation comes from production operations, with a growing focus on data engineering and modern data platforms.</p></div><div className="timeline"><div className="timeline-item"><div className="timeline-marker"><BriefcaseBusiness size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>PROFESSIONAL EXPERIENCE</span><span>PROFESSIONAL EXPERIENCE</span></div><h2>Production Monitoring &amp; Data Automation</h2><h3>Tata Consultancy Services (TCS)</h3><p>Worked in a production monitoring environment supporting 55–60 services, alert triage, SLA-aware incident handling and coordination with development teams.</p><ul><li>Monitored alerts and tracked incidents using ServiceNow and Jira workflows.</li><li>Used Dynatrace and Kibana to investigate alerts and retrieve relevant logs.</li><li>Coordinated with developers and stakeholders during incident resolution and bridge calls.</li></ul><div className="tag-row"><span className="tag">Production Support</span><span className="tag">Monitoring</span><span className="tag">Incident Management</span></div></div></div><div className="timeline-item"><div className="timeline-marker"><Database size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>CAREER DEVELOPMENT</span><span>ONGOING</span></div><h2>Data Engineering</h2><h3>Independent projects & structured learning</h3><p>Building practical capability across Python, SQL, Spark, Databricks, Delta Lake, dbt and AWS through guided projects and hands-on experimentation.</p><ul><li>Built incremental ingestion patterns with watermarks and Delta MERGE operations.</li><li>Created layered transformations using dbt and Databricks.</li><li>Completed AWS Data Engineering certification.</li></ul><div className="tag-row"><span className="tag">AWS</span><span className="tag">Databricks</span><span className="tag">PySpark</span><span className="tag">dbt</span></div></div></div></div></div>}
 function Certifications(){return <div className="page"><PageEyebrow>CREDENTIALS <span className="eyebrow-muted">/ 005</span></PageEyebrow><div className="page-intro"><h1>Proof of<br/><span className="gradient-text">continuous learning.</span></h1><p>Certifications and credentials that support my work across cloud data engineering and modern data platforms.</p></div><div className="cert-grid">{certifications.map((c)=><article className="cert-card" key={c.id}><div className="cert-card-top"><span className="cert-icon"><Award size={21}/></span><span className="cert-status"><i/> {c.status}</span></div><div className="cert-issuer">{c.issuer} <span>/</span> {c.date}</div><h2>{c.title}</h2><p>{c.description}</p>{c.credentialId&&<div className="cert-id">CREDENTIAL ID · {c.credentialId}</div>}{c.credentialUrl?<a className="cert-verify" href={c.credentialUrl} target="_blank" rel="noreferrer">VERIFY CREDENTIAL <ArrowUpRight size={14}/></a>:<span className="cert-pending">VERIFICATION LINK TO BE ADDED</span>}</article>)}</div><div className="cert-manage-note"><Award size={17}/><span><strong>Adding a certificate:</strong> add another entry to the <code>certifications</code> list in <code>src/main.jsx</code>, then commit the change to GitHub. Vercel will publish it automatically.</span></div></div>}
 
-function Contact({copyEmail,copied}){return <div className="page contact-page"><PageEyebrow>LET'S CONNECT <span className="eyebrow-muted">/ 005</span></PageEyebrow><div className="contact-main"><div className="contact-orbit"><AtSign size={48} strokeWidth={1}/><span className="orbit-dot"/></div><h1>Have something<br/><span className="gradient-text">in mind?</span></h1><p>I'm open to Data Engineering opportunities and conversations with people building interesting things with data.</p><button className="email-button" onClick={copyEmail}><Mail size={17}/><span>{copied?'EMAIL COPIED':'COPY EMAIL ADDRESS'}</span>{copied?<Check size={16}/>:<ArrowUpRight size={16}/>}</button><div className="contact-links"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn <ArrowUpRight size={13}/></a><a href="https://github.com/" target="_blank" rel="noreferrer"><Github size={17}/> GitHub <ArrowUpRight size={13}/></a></div><span className="contact-footnote">Replace the social links and email with your public profile URLs before publishing.</span></div></div>}
+
+function Contact({copyEmail,copied}) {
+  return (
+    <div className="page contact-page">
+      <PageEyebrow>LET'S CONNECT <span className="eyebrow-muted">/ 005</span></PageEyebrow>
+      <div className="contact-main">
+        <div className="contact-orbit">
+          <AtSign size={48} strokeWidth={1}/>
+          <span className="orbit-dot"/>
+        </div>
+
+        <h1>Have something<br/><span className="gradient-text">in mind?</span></h1>
+
+        <p>
+          I'm open to Data Engineering opportunities and conversations
+          with people building interesting things with data.
+        </p>
+
+        <button className="email-button" onClick={copyEmail}>
+          <Mail size={17}/>
+          <span>{copied ? 'EMAIL COPIED' : 'COPY EMAIL ADDRESS'}</span>
+          {copied ? <Check size={16}/> : <ArrowUpRight size={16}/>}
+        </button>
+
+        <div className="contact-links">
+          <a href="https://www.linkedin.com/in/atharva-raghuwanshi-de"
+             target="_blank" rel="noreferrer">
+            <Linkedin size={17}/> LinkedIn <ArrowUpRight size={13}/>
+          </a>
+
+          <a href="https://github.com/Atharva-raghuwanshi-ar"
+             target="_blank" rel="noreferrer">
+            <Github size={17}/> GitHub <ArrowUpRight size={13}/>
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
