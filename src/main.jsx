@@ -3,14 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Database, Github, Linkedin, Mail, Menu, Network, Server, Terminal, X, Zap } from 'lucide-react';
 import './style.css';
-import { Copy } from 'lucide-react';
- 
+import { Copy, FileText } from 'lucide-react';
+
 const PUBLIC_EMAIL = 'raghuwanshiatharva@gmail.com'; // Add your preferred public contact email before publishing.
 
 const projects = [
   {
     id: 'dataforge-walmart', number: '01', type: 'END-TO-END DATA ENGINEERING · WALMART', title: 'DataForge — Walmart Data Engineering Pipeline', subtitle: 'Incremental ingestion · Delta Lake · dbt · Medallion architecture',
-    summary: 'A hands-on, instructor-guided end-to-end data engineering build using Walmart-style operational datasets. The pipeline loads source data incrementally into Databricks Delta tables, then models it into downstream silver layers.',
+    summary: 'An end-to-end data engineering pipeline using Walmart-style operational datasets. The pipeline loads source data incrementally into Databricks Delta tables and models it into downstream Silver layers.',
     stack: ['Databricks', 'PySpark', 'Delta Lake', 'Neon / PostgreSQL', 'Python', 'dbt', 'SQL'],
     flow: ['Neon / PostgreSQL', 'Incremental CDC-style load', 'Bronze Delta tables', 'MERGE + dbt Silver'],
     details: [
@@ -129,7 +129,7 @@ function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const nav = [{id:'home',label:'Overview',icon:Network},{id:'projects',label:'Projects',icon:Database},{id:'skills',label:'Tech stack',icon:Code2},{id:'experience',label:'Experience',icon:BriefcaseBusiness},{id:'certifications',label:'Certifications',icon:Award},{id:'contact',label:'Contact',icon:AtSign}];
+  const nav = [{id:'home',label:'Overview',icon:Network},{id:'projects',label:'Projects',icon:Database},{ id: 'resume', label: 'Resume', icon: FileText },{id:'skills',label:'Tech stack',icon:Code2},{id:'experience',label:'Experience',icon:BriefcaseBusiness},{id:'certifications',label:'Certifications',icon:Award},{id:'contact',label:'Contact',icon:AtSign}];
   const go = (id) => { setSection(id); setActiveProject(null); setMenuOpen(false); window.scrollTo({top:0,behavior:'smooth'}); };
   const copyEmail = async () => { if (!PUBLIC_EMAIL) { window.alert('Add your public email in src/main.jsx before publishing this portfolio.'); return; } try { await navigator.clipboard.writeText(PUBLIC_EMAIL); setCopied(true); setTimeout(()=>setCopied(false),1800); } catch { window.location.href=`mailto:${PUBLIC_EMAIL}`; } };
   const openProject = (p) => { setActiveProject(p); window.scrollTo({top:0,behavior:'smooth'}); };
@@ -151,6 +151,7 @@ function App() {
           {activeProject ? <ProjectDetail key={activeProject.id} project={activeProject} onBack={()=>setActiveProject(null)}/> : <motion.div key={section} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.22}}>
             {section==='home'&&<Home go={go} openProject={openProject}/>}
             {section==='projects'&&<Projects openProject={openProject}/>}
+            {section==='resume'&&<Resume/>}
             {section==='skills'&&<Skills/>}
             {section==='experience'&&<Experience/>}
             {section==='certifications'&&<Certifications/>}
@@ -177,7 +178,7 @@ function Home({go,openProject}) { return <div className="page home-page">
     </div>
     <div className="hero-visual"><DataOrb/><div className="visual-caption"><span>FIG 01. / DATA IN MOTION</span><span>PIPELINE_STATE: ACTIVE</span></div></div>
   </section>
-  <section className="snapshot-section"><div className="section-heading"><div><PageEyebrow>AT A GLANCE</PageEyebrow><h2>My engineering snapshot</h2></div><span className="section-index">01 — 04</span></div>
+  <section className="snapshot-section"><div className="section-heading"><div><PageEyebrow>AT A GLANCE</PageEyebrow><h2>My engineering snapshot</h2></div><span className="section-index">01 — 03</span></div>
     <div className="snapshot-grid"><div className="snapshot-card"><span className="snapshot-icon"><Database size={18}/></span><strong>Data pipelines</strong><p>Incremental ingestion, transformations and repeatable loads.</p><span className="card-arrow"><ArrowUpRight size={15}/></span></div><div className="snapshot-card"><span className="snapshot-icon"><Server size={18}/></span><strong>Modern data stack</strong><p>Databricks, PySpark, Delta Lake, dbt and AWS fundamentals.</p><span className="card-arrow"><ArrowUpRight size={15}/></span></div><div className="snapshot-card"><span className="snapshot-icon"><Zap size={18}/></span><strong>Production mindset</strong><p>Monitoring, incident coordination and SLA-aware operations.</p><span className="card-arrow"><ArrowUpRight size={15}/></span></div></div>
   </section>
   <section className="featured-section"><div className="section-heading"><div><PageEyebrow>SELECTED WORK</PageEyebrow><h2>Things I've built & explored</h2></div><button className="inline-link" onClick={()=>go('projects')}>All projects <ArrowUpRight size={15}/></button></div>
@@ -499,6 +500,45 @@ function Contact({copyEmail,copied}) {
     </div>
   );
 }
+
+
+function Resume() {
+  const resumeUrl = '/Atharva_Raghuwanshi_Data_Engineer_Resume.pdf';
+
+  return (
+    <div className="page">
+      <PageEyebrow>CAREER PROFILE <span className="eyebrow-muted">/ RESUME</span></PageEyebrow>
+
+      <div className="page-intro">
+        <h1>My <span className="gradient-text">resume.</span></h1>
+        <p>
+          Explore my professional experience, technical skills,
+          certifications and data engineering projects.
+        </p>
+      </div>
+
+      <div className="resume-actions">
+        <a href={resumeUrl} target="_blank" rel="noopener noreferrer">
+          <FileText size={16}/> View Resume <ArrowUpRight size={15}/>
+        </a>
+
+        <a href={resumeUrl} download="Atharva_Raghuwanshi_Data_Engineer_Resume.pdf">
+          <ArrowDownRight size={16}/> Download PDF
+        </a>
+      </div>
+
+      <div className="resume-preview">
+        <iframe
+          src={resumeUrl}
+          title="Atharva Raghuwanshi Resume"
+          width="100%"
+          height="850px"
+        />
+      </div>
+    </div>
+  );
+}
+
 
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
