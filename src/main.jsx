@@ -74,7 +74,7 @@ const projects = [
   ],
 
   github: ''
-}
+},
 
 
 {
@@ -99,7 +99,7 @@ const projects = [
   github: '',
   comingSoon: true
 }
-
+];
 
 
 // Add future credentials here. Duplicate an object and update its fields.
