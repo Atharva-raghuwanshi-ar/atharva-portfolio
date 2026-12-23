@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Database, Github, Linkedin, Mail, Menu, Network, Server, Terminal, X, Zap } from 'lucide-react';
 import './style.css';
+import { Copy } from 'lucide-react';
 
 const PUBLIC_EMAIL = 'raghuwanshiatharva@gmail.com'; // Add your preferred public contact email before publishing.
 
@@ -134,10 +135,12 @@ function Experience(){return <div className="page"><PageEyebrow>THE JOURNEY <spa
 function Certifications(){return <div className="page"><PageEyebrow>CREDENTIALS <span className="eyebrow-muted">/ 005</span></PageEyebrow><div className="page-intro"><h1>Proof of<br/><span className="gradient-text">continuous learning.</span></h1><p>Certifications and credentials that support my work across cloud data engineering and modern data platforms.</p></div><div className="cert-grid">{certifications.map((c)=><article className="cert-card" key={c.id}><div className="cert-card-top"><span className="cert-icon"><Award size={21}/></span><span className="cert-status"><i/> {c.status}</span></div><div className="cert-issuer">{c.issuer} <span>/</span> {c.date}</div><h2>{c.title}</h2><p>{c.description}</p>{c.credentialId&&<div className="cert-id">CREDENTIAL ID · {c.credentialId}</div>}{c.credentialUrl?<a className="cert-verify" href={c.credentialUrl} target="_blank" rel="noreferrer">VERIFY CREDENTIAL <ArrowUpRight size={14}/></a>:<span className="cert-pending">VERIFICATION LINK TO BE ADDED</span>}</article>)}</div><div className="cert-manage-note"><Award size={17}/><span><strong>Adding a certificate:</strong> add another entry to the <code>certifications</code> list in <code>src/main.jsx</code>, then commit the change to GitHub. Vercel will publish it automatically.</span></div></div>}
 
 
+
 function Contact({copyEmail,copied}) {
   return (
     <div className="page contact-page">
       <PageEyebrow>LET'S CONNECT <span className="eyebrow-muted">/ 005</span></PageEyebrow>
+
       <div className="contact-main">
         <div className="contact-orbit">
           <AtSign size={48} strokeWidth={1}/>
@@ -151,11 +154,15 @@ function Contact({copyEmail,copied}) {
           with people building interesting things with data.
         </p>
 
-        <button className="email-button" onClick={copyEmail}>
-          <Mail size={17}/>
-          <span>{copied ? 'EMAIL COPIED' : 'COPY EMAIL ADDRESS'}</span>
-          {copied ? <Check size={16}/> : <ArrowUpRight size={16}/>}
-        </button>
+        <div className="email-button">
+          <Mail size={18}/>
+          <a href={`mailto:${PUBLIC_EMAIL}`}>
+            {PUBLIC_EMAIL}
+          </a>
+          <button onClick={copyEmail} aria-label="Copy email address">
+            {copied ? <Check size={17}/> : <Copy size={17}/>}
+          </button>
+        </div>
 
         <div className="contact-links">
           <a href="https://www.linkedin.com/in/atharva-raghuwanshi-de"
@@ -172,5 +179,6 @@ function Contact({copyEmail,copied}) {
     </div>
   );
 }
+
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
