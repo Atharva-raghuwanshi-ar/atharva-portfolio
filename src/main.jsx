@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, AtSign, Award, BriefcaseBusiness, Check, ChevronRight, Code2, Database, Github, Linkedin, Mail, Menu, Network, Server, Terminal, X, Zap } from 'lucide-react';
 import './style.css';
 import { Copy } from 'lucide-react';
-
+ 
 const PUBLIC_EMAIL = 'raghuwanshiatharva@gmail.com'; // Add your preferred public contact email before publishing.
 
 const projects = [
@@ -49,16 +49,17 @@ const projects = [
 
 // Add future credentials here. Duplicate an object and update its fields.
 const certifications = [
-  {
-    id: 'aws-data-engineering',
-    title: 'AWS Data Engineering Certification',
-    issuer: 'Amazon Web Services',
-    status: 'COMPLETED',
-    date: '2026',
-    credentialId: '',
-    credentialUrl: '',
-    description: 'AWS Data Engineering exam completed. Add the exact credential title, badge URL and verification ID once available.'
-  }
+  
+{
+  id: 'aws-data-engineering',
+  title: 'AWS Data Engineering Certification',
+  issuer: 'Amazon Web Services',
+  status: 'COMPLETED',
+  date: '2026',
+  credentialId: '0b559273ca514fdb8403531ff5113b76',
+  credentialUrl: 'https://www.credly.com/badges/92539955-9592-4489-8d2e-f1c82e43fcba/public_url',
+  description: 'Successfully completed the AWS Data Engineering certification.'
+}
 ];
 
 const skills = [
@@ -132,7 +133,86 @@ function Projects({openProject}) { return <div className="page"><PageEyebrow>PRO
 function ProjectDetail({project:p,onBack}) { return <motion.div className="page detail-page" initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-12}}><button className="back-link" onClick={onBack}><ArrowLeft size={15}/> BACK TO PROJECTS</button><PageEyebrow>{p.type} <span className="eyebrow-muted">/ {p.number}</span></PageEyebrow><div className="detail-head"><h1>{p.title}</h1><p>{p.summary}</p><div className="tag-row">{p.stack.map(t=><span className="tag" key={t}>{t}</span>)}</div></div><section className="architecture"><div className="architecture-head"><div><span className="mini-label">SYSTEM OVERVIEW</span><h3>Data flow</h3></div><span className="architecture-live"><i/> CONCEPTUAL FLOW</span></div><div className="flow-track">{p.flow.map((f,i)=><React.Fragment key={f}><div className="flow-node"><span className="flow-node-index">0{i+1}</span><strong>{f}</strong></div>{i<p.flow.length-1&&<div className="flow-arrow"><ArrowRight size={16}/></div>}</React.Fragment>)}</div><p className="diagram-note">Simplified representation of the workflow; implementation details are described below.</p></section><div className="detail-content"><div className="detail-section-title"><span className="mini-label">BUILD NOTES</span><h3>Inside the project</h3></div><div className="detail-points">{p.details.map(([title,body],i)=><div className="detail-point" key={title}><span className="detail-point-num">0{i+1}</span><div><h4>{title}</h4><p>{body}</p></div></div>)}</div></div><div className="detail-bottom"><span>END OF CASE STUDY</span><button className="inline-link" onClick={onBack}>Explore other work <ArrowRight size={15}/></button></div></motion.div> }
 function Skills(){return <div className="page"><PageEyebrow>TECHNICAL TOOLKIT <span className="eyebrow-muted">/ 003</span></PageEyebrow><div className="page-intro"><h1>The tools behind<br/><span className="gradient-text">the work.</span></h1><p>Technologies and concepts I've worked with through projects, structured learning and hands-on practice.</p></div><div className="skill-groups">{skills.map((g,i)=><div className="skill-group" key={g.group}><div className="skill-group-head"><span>0{i+1}</span><strong>{g.group}</strong></div><div className="skill-chips">{g.items.map(item=><div className="skill-chip" key={item}><span className="chip-dot"/>{item}<ArrowUpRight size={13}/></div>)}</div></div>)}</div><div className="learning-card"><div className="learning-icon"><Terminal size={20}/></div><div><span className="mini-label">CURRENT APPROACH</span><h3>Learn it. Build it. Break it. Understand it.</h3><p>I focus on practical implementation — not just collecting tools. Each new concept should connect to a working pipeline or a real engineering problem.</p></div></div></div>}
 function Experience(){return <div className="page"><PageEyebrow>THE JOURNEY <span className="eyebrow-muted">/ 004</span></PageEyebrow><div className="page-intro"><h1>Experience meets<br/><span className="gradient-text">curiosity.</span></h1><p>My foundation comes from production operations, with a growing focus on data engineering and modern data platforms.</p></div><div className="timeline"><div className="timeline-item"><div className="timeline-marker"><BriefcaseBusiness size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>PROFESSIONAL EXPERIENCE</span><span>PROFESSIONAL EXPERIENCE</span></div><h2>Production Monitoring &amp; Data Automation</h2><h3>Tata Consultancy Services (TCS)</h3><p>Worked in a production monitoring environment supporting 55–60 services, alert triage, SLA-aware incident handling and coordination with development teams.</p><ul><li>Monitored alerts and tracked incidents using ServiceNow and Jira workflows.</li><li>Used Dynatrace and Kibana to investigate alerts and retrieve relevant logs.</li><li>Coordinated with developers and stakeholders during incident resolution and bridge calls.</li></ul><div className="tag-row"><span className="tag">Production Support</span><span className="tag">Monitoring</span><span className="tag">Incident Management</span></div></div></div><div className="timeline-item"><div className="timeline-marker"><Database size={16}/></div><div className="timeline-content"><div className="timeline-meta"><span>CAREER DEVELOPMENT</span><span>ONGOING</span></div><h2>Data Engineering</h2><h3>Independent projects & structured learning</h3><p>Building practical capability across Python, SQL, Spark, Databricks, Delta Lake, dbt and AWS through guided projects and hands-on experimentation.</p><ul><li>Built incremental ingestion patterns with watermarks and Delta MERGE operations.</li><li>Created layered transformations using dbt and Databricks.</li><li>Completed AWS Data Engineering certification.</li></ul><div className="tag-row"><span className="tag">AWS</span><span className="tag">Databricks</span><span className="tag">PySpark</span><span className="tag">dbt</span></div></div></div></div></div>}
-function Certifications(){return <div className="page"><PageEyebrow>CREDENTIALS <span className="eyebrow-muted">/ 005</span></PageEyebrow><div className="page-intro"><h1>Proof of<br/><span className="gradient-text">continuous learning.</span></h1><p>Certifications and credentials that support my work across cloud data engineering and modern data platforms.</p></div><div className="cert-grid">{certifications.map((c)=><article className="cert-card" key={c.id}><div className="cert-card-top"><span className="cert-icon"><Award size={21}/></span><span className="cert-status"><i/> {c.status}</span></div><div className="cert-issuer">{c.issuer} <span>/</span> {c.date}</div><h2>{c.title}</h2><p>{c.description}</p>{c.credentialId&&<div className="cert-id">CREDENTIAL ID · {c.credentialId}</div>}{c.credentialUrl?<a className="cert-verify" href={c.credentialUrl} target="_blank" rel="noreferrer">VERIFY CREDENTIAL <ArrowUpRight size={14}/></a>:<span className="cert-pending">VERIFICATION LINK TO BE ADDED</span>}</article>)}</div><div className="cert-manage-note"><Award size={17}/><span><strong>Adding a certificate:</strong> add another entry to the <code>certifications</code> list in <code>src/main.jsx</code>, then commit the change to GitHub. Vercel will publish it automatically.</span></div></div>}
+
+function Certifications() {
+  return (
+    <div className="page">
+      <PageEyebrow>
+        CREDENTIALS <span className="eyebrow-muted">/ 005</span>
+      </PageEyebrow>
+
+      <div className="page-intro">
+        <h1>
+          Proof of<br />
+          <span className="gradient-text">continuous learning.</span>
+        </h1>
+        <p>
+          Certifications and credentials that support my work across
+          cloud data engineering and modern data platforms.
+        </p>
+      </div>
+
+      <div className="cert-grid">
+        {certifications.map((c) => (
+          <a
+            className="cert-card"
+            key={c.id}
+            href={c.credentialUrl || undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              textDecoration: 'none',
+              color: 'inherit',
+              cursor: c.credentialUrl ? 'pointer' : 'default'
+            }}
+          >
+            <div className="cert-card-top">
+              <span className="cert-icon">
+                <Award size={21} />
+              </span>
+              <span className="cert-status">
+                <i /> {c.status}
+              </span>
+            </div>
+
+            <div className="cert-issuer">
+              {c.issuer} <span>/</span> {c.date}
+            </div>
+
+            <h2>{c.title}</h2>
+            <p>{c.description}</p>
+
+            {c.credentialId && (
+              <div className="cert-id">
+                CREDENTIAL ID · {c.credentialId}
+              </div>
+            )}
+
+            {c.credentialUrl ? (
+              <span className="cert-verify">
+                VIEW VERIFIED BADGE <ArrowUpRight size={14} />
+              </span>
+            ) : (
+              <span className="cert-pending">
+                VERIFICATION LINK TO BE ADDED
+              </span>
+            )}
+          </a>
+        ))}
+      </div>
+
+      <div className="cert-manage-note">
+        <Award size={17} />
+        <span>
+          <strong>Adding a certificate:</strong> add another entry
+          to the <code>certifications</code> list in
+          <code>src/main.jsx</code>, then commit the change to GitHub.
+          Vercel will publish it automatically.
+        </span>
+      </div>
+    </div>
+  );
+}
 
 
 
